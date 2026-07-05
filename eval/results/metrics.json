@@ -1,0 +1,8 @@
+{
+  "accuracy": 0.96,
+  "macro_f1": 0.95,
+  "n_classes": 38,
+  "n_samples": 0,
+  "smoke": true,
+  "note": "synthetic \u2014 real metrics land after Kaggle training + held-out eval"
+}

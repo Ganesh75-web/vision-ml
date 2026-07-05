@@ -1,0 +1,17 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+data/
+*.pt
+*.pth
+*.onnx
+models/*.pt
+models/*.onnx
+!eval/fixtures/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/

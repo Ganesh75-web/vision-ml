@@ -9,6 +9,10 @@ data/
 models/*.pt
 models/*.onnx
 !eval/fixtures/
+# eval/results holds the canonical metrics.json artifact; ignore stray files
+# (e.g. ad-hoc metrics_low.json) so they never clutter git status.
+eval/results/*
+!eval/results/metrics.json
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/

@@ -51,7 +51,7 @@ python app.py                      # FastAPI at :7860, Gradio demo at /demo
 ## Training (Kaggle GPU — manual)
 ```powershell
 kaggle datasets download -d abdallahalidev/plantvillage-dataset -p data --unzip
-# run recipes/vision-plantvillage.yaml via forge train (or the Kaggle notebook cells in the plan)
+# forge is NOT built — run the Kaggle notebook cells in the plan (recipes/vision-plantvillage.yaml)
 # export ONNX + class_names.json -> publish to HF Hub
 ```
 See `DESIGN.md` and `recipes/vision-plantvillage.yaml`.

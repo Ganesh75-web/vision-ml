@@ -1,11 +1,18 @@
 # vision-ml — PlantVillage leaf-disease classifier (PyTorch → ONNX)
 
-[![CI](https://github.com/vardh/vision-ml/actions/workflows/ci.yml/badge.svg)](https://github.com/vardh/vision-ml/actions/workflows/ci.yml)
-[![HF Space](https://img.shields.io/badge/%F0%9F%A4%97%20Space-planned-blue)](https://huggingface.co/spaces/vardh/vision-ml)
+[![CI](https://github.com/vardhineediganesh877-ui/vision-ml/actions/workflows/ci.yml/badge.svg)](https://github.com/vardhineediganesh877-ui/vision-ml/actions/workflows/ci.yml)
+[![repo](https://img.shields.io/badge/repo-vardhineediganesh877--ui%2Fvision--ml-blue)](https://github.com/vardhineediganesh877-ui/vision-ml)
+[![HF Space](https://img.shields.io/badge/%F0%9F%A4%97%20Space-blocked%20(Kaggle%20GPU%20quota)-lightgrey)](https://huggingface.co/spaces/wargunashes/vision-ml)
 
 EfficientNet-B0 transfer learning on PlantVillage (38 classes, ~54k images),
 exported to ONNX with a parity check, served via FastAPI `/predict` + a Gradio
 demo tab. Target: held-out accuracy ≥ 0.95.
+
+> **Status:** code, tests, ONNX parity, eval harness, and the GitHub repo are
+> complete. The training → ONNX publish → live-eval chain is **gated on Kaggle
+> GPU**: the account-wide GPU quota is currently unavailable (same root cause as
+> `lora-finetune`; a 2026-07-06 `enable_gpu:true` probe returned `torch
+> 2.10.0+cpu`, `cuda_available:false`). See [`BLOCKERS.md`](BLOCKERS.md).
 
 ## What it does
 Two-phase transfer learning (frozen-backbone head training, then last-block

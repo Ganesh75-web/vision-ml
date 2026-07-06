@@ -7,6 +7,22 @@ checkpoint, and the Kaggle account has **no GPU available** right now
 credentials/quota block the step"), this project is parked until Kaggle GPU
 quota resets / GPU access is enabled.
 
+## Resume checklist — do NOT start until ALL preconditions hold
+1. **GPU.** Re-run the probe kernel `ganeshvardhineedi/gpu-quota-probe`
+   (`enable_gpu: true`). Proceed **only** if `torch` reports a CUDA build AND
+   `cuda_available: true` (`device_count > 0`, `nvidia-smi` present). If it still
+   reports `torch 2.10.0+cpu` / `cuda_available: false`, stop — no GPU was granted.
+   Same Kaggle account/quota as `lora-finetune`.
+2. **`HF_TOKEN`.** Present in the session (`$env:HF_TOKEN = "hf_..."`) AND set as
+   the `HF_TOKEN` GitHub secret on this repo. Needed only for ONNX publish + Space
+   deploy (steps 2-3 below), which are downstream of the GPU block.
+3. **Then run, in order:** train EfficientNet-B0 on PlantVillage → export ONNX +
+   `class_names.json` → publish ONNX to HF Hub `wargunashes/plantvillage-effnet-b0`
+   → deploy Space `wargunashes/vision-ml` → run the real held-out eval.
+   **Pass gate — NOT weakened: accuracy ≥ 0.95.** No fake/CPU training; the smoke
+   eval writes a synthetic `0.96` metrics file by design — the live gate reads the
+   real `eval/results/metrics.json`.
+
 ## Live GPU probe (2026-07-06) — the gating finding
 Same root cause as `lora-finetune` (one Kaggle account, one GPU quota). The
 private probe kernel `ganeshvardhineedi/gpu-quota-probe` (`enable_gpu: true`)

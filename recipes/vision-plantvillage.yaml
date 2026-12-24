@@ -2,8 +2,8 @@ name: vision-plantvillage
 description: EfficientNet-B0 transfer learning on PlantVillage 38-class leaf disease
 base_model: efficientnet_b0 (ImageNet IMAGENET1K_V1)
 dataset:
-  source: kaggle:abdallahalidev/plantvillage-dataset
-  root: data/PlantVillage
+  source: hf:mohanty/PlantVillage
+  split: splits/color_{train,test}.txt  # author's 80/20 split, grouped by leaf
   classes: 38
 task: image_classification
 training:
@@ -14,14 +14,13 @@ training:
     lr: 1.0e-3
   phase2_finetune:
     epochs: 2
-    unfreeze: last_block
+    unfreeze: all
     batch_size: 32
     lr: 1.0e-4
   image_size: 224
-  val_ratio: 0.2
   seed: 42
 output:
-  checkpoint: outputs/effnet_b0_plantvillage.pt
+  checkpoint: outputs/colab-l4/official_split_full.pt
   onnx: models/plantvillage_effnet_b0.onnx
   labels: models/class_names.json
 publish:

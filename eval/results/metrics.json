@@ -1,8 +1,45 @@
 {
-  "accuracy": 0.96,
-  "macro_f1": 0.95,
+  "accuracy": 0.9854,
+  "macro_f1": 0.9792,
   "n_classes": 38,
-  "n_samples": 0,
-  "smoke": true,
-  "note": "synthetic \u2014 real metrics land after Kaggle training + held-out eval"
+  "pass": true,
+  "runs": {
+    "official_split": {
+      "accuracy": 0.8835,
+      "macro_f1": 0.8539,
+      "n_samples": 10709,
+      "lowest_recall": {
+        "Potato___healthy": 0.5,
+        "Tomato___Septoria_leaf_spot": 0.5697,
+        "Strawberry___healthy": 0.625,
+        "Tomato___Spider_mites Two-spotted_spider_mite": 0.6281,
+        "Tomato___Early_blight": 0.6326
+      }
+    },
+    "official_split_full": {
+      "accuracy": 0.9854,
+      "macro_f1": 0.9792,
+      "n_samples": 10709,
+      "lowest_recall": {
+        "Potato___healthy": 0.8438,
+        "Corn_(maize)___Northern_Leaf_Blight": 0.8591,
+        "Tomato___Target_Spot": 0.9062,
+        "Tomato___Tomato_mosaic_virus": 0.9394,
+        "Tomato___Early_blight": 0.9442
+      }
+    },
+    "random_split": {
+      "accuracy": 0.8768,
+      "macro_f1": 0.8451,
+      "n_samples": 10709,
+      "lowest_recall": {
+        "Potato___healthy": 0.5,
+        "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": 0.5859,
+        "Strawberry___healthy": 0.5918,
+        "Tomato___Target_Spot": 0.593,
+        "Tomato___Septoria_leaf_spot": 0.6167
+      }
+    }
+  },
+  "smoke": false
 }

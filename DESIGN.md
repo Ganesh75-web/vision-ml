@@ -11,8 +11,8 @@ Output: one of 38 PlantVillage classes (disease / healthy) + confidence.
 Metric: top-1 accuracy on a held-out split (≥ 0.95).
 
 ## Constraints
-- Low-cost infra: Colab L4 for training (5 epochs, ~1 compute unit), HF Spaces CPU-basic for
-  ONNX serving, HF Hub free for model artifacts.
+- Low-cost infra: Colab L4 for training (5 epochs, ~1 compute unit), HF Hub for the model, and a
+  free static HF Space that runs it in the visitor's browser.
 - Windows dev host; shared workspace venv with CPU torch + torchvision.
 - No LLM/VLM provider is needed (this is classical CV).
 
@@ -51,5 +51,6 @@ PlantVillage (38 classes, ~54k imgs)
 | transforms, data split, train smoke, ONNX parity, serve (mocked), eval metrics, ruff, pytest | local + CI | nothing external |
 | full training (PlantVillage) | Colab GPU | compute units |
 | ONNX artifact + class_names.json | Colab → HF Hub | `HF_TOKEN` |
-| live /predict + Gradio demo | HF Space CPU | published ONNX + labels |
+| live demo (`space/`) | visitor's browser, static HF Space | published ONNX + labels |
+| /predict + Gradio demo (`app.py`) | local / Docker | ONNX + labels in `models/` |
 | real held-out eval (≥0.95) | local | predictions from the Colab run |

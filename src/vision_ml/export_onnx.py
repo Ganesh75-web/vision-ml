@@ -4,12 +4,13 @@ from __future__ import annotations
 from pathlib import Path
 
 import numpy as np
+import onnx
 import onnxruntime as ort
 import torch
 
 
 def export_model(
-    model: torch.nn.Module, out_path: Path, num_classes: int, opset: int = 17
+    model: torch.nn.Module, out_path: Path, num_classes: int, opset: int = 18
 ) -> None:
     model.eval()
     dummy = torch.randn(1, 3, 224, 224)
@@ -22,6 +23,12 @@ def export_model(
         dynamic_axes={"input": {0: "batch"}, "logits": {0: "batch"}},
         opset_version=opset,
     )
+    # Newer torch versions put weights in a sidecar file that breaks if the model is renamed or
+    # moved alone; fold them back in.
+    sidecar = out_path.with_name(out_path.name + ".data")
+    if sidecar.exists():
+        onnx.save(onnx.load(str(out_path)), str(out_path))
+        sidecar.unlink()
 
 
 def parity_max_abs_diff(

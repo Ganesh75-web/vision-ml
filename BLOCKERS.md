@@ -8,7 +8,3 @@ on Colab. Held-out accuracy is 98.5% against a 95% gate; see [README](README.md#
    `models/class_names.json` to HF Hub (`wargunashes/plantvillage-effnet-b0`).
 2. **Deploy the Space** (`wargunashes/vision-ml`) from `app.py`, after step 1. `app.py` reads both
    files from `models/`; the ONNX file is gitignored, so the Space has to fetch it.
-
-## Known issue
-- GitHub Actions did not run on this account when last checked (2026-07-06), so the CI badge may
-  show "no status".

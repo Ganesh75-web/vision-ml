@@ -1,7 +1,7 @@
 # vision-ml — PlantVillage leaf-disease classifier (PyTorch → ONNX)
 
-[![CI](https://github.com/vardhineediganesh877-ui/vision-ml/actions/workflows/ci.yml/badge.svg)](https://github.com/vardhineediganesh877-ui/vision-ml/actions/workflows/ci.yml)
-[![repo](https://img.shields.io/badge/repo-vardhineediganesh877--ui%2Fvision--ml-blue)](https://github.com/vardhineediganesh877-ui/vision-ml)
+[![CI](https://github.com/Ganesh75-web/vision-ml/actions/workflows/ci.yml/badge.svg)](https://github.com/Ganesh75-web/vision-ml/actions/workflows/ci.yml)
+[![repo](https://img.shields.io/badge/repo-Ganesh75--web%2Fvision--ml-blue)](https://github.com/Ganesh75-web/vision-ml)
 
 EfficientNet-B0 transfer learning on PlantVillage (38 classes, 54,305 photos), exported to
 ONNX with a parity check and served through FastAPI `/predict` plus a Gradio demo.

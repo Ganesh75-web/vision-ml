@@ -1,10 +1,10 @@
 # Status — vision-ml
 
-**2026-12-24: trained and evaluated. Not published.** The Kaggle GPU block was cleared by training
-on Colab. Held-out accuracy is 98.5% against a 95% gate; see [README](README.md#results).
+**2026-12-24: trained, evaluated and published.** Held-out accuracy is 98.5% against a 95% gate; see
+[README](README.md#results).
 
-## Left to do
-1. **Publish the model.** Needs `HF_TOKEN`. Upload `models/plantvillage_effnet_b0.onnx` and
-   `models/class_names.json` to HF Hub (`wargunashes/plantvillage-effnet-b0`).
-2. **Deploy the Space** (`wargunashes/vision-ml`) from `app.py`, after step 1. `app.py` reads both
-   files from `models/`; the ONNX file is gitignored, so the Space has to fetch it.
+- Demo: https://huggingface.co/spaces/wargunashes/leaf-disease-classifier
+- Model: https://huggingface.co/wargunashes/plantvillage-effnet-b0
+
+The demo is a static Space that runs the model in the browser, because Hugging Face now requires a
+paid plan to create Gradio (CPU) or Docker Spaces. `app.py` still runs the same model locally.

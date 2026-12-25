@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leaf disease classifier</title>
+<meta name="description" content="Identify 26 diseases across 14 crops from a leaf photo, in your browser.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..700&display=swap">
+<style>
+  /* The page is the grey paper the dataset's leaves were photographed on. */
+  :root {
+    --paper: #a8a1a8;
+    --sheet: #c9c3c9;
+    --ink: #141a12;
+    --leaf: #174a24;
+    --scorch: #5c1226;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: clamp(1.25rem, 4vw, 3.5rem);
+    background: var(--paper);
+    color: var(--ink);
+    font: 1.0625rem/1.5 "Bricolage Grotesque", system-ui, sans-serif;
+  }
+  main { max-width: 68rem; margin: 0 auto; }
+  h1, h2, p, ol { margin: 0; }
+  h1 { font-size: 1.0625rem; font-weight: 700; }
+  h2 { font-size: 1.0625rem; font-weight: 700; }
+  a { color: inherit; text-underline-offset: 0.2em; }
+  :focus-visible, input:focus-visible + .choose { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+  .bench {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    margin: 1.75rem 0 3rem;
+  }
+  figure { margin: 0; }
+  #photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: contain;
+    background: var(--sheet);
+  }
+  figcaption { margin-top: 0.6rem; font-size: 0.9375rem; }
+
+  .result { display: flex; flex-direction: column; align-items: flex-start; }
+  #crop { min-height: 1.5em; font-size: 1.25rem; }
+  #condition {
+    margin-bottom: 0.75rem;
+    font-size: clamp(2.5rem, 6.2vw, 4.5rem);
+    font-stretch: 78%;
+    font-weight: 600;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+  #truth { min-height: 1.5em; font-weight: 600; color: var(--leaf); }
+  #truth.wrong { color: var(--scorch); }
+  #ranking { width: 100%; min-height: 13.5rem; margin: 1.25rem 0 1.5rem; padding: 0; list-style: none; }
+  #ranking li { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 1rem; padding: 0.35rem 0; font-size: 0.9375rem; }
+  #ranking li span:last-of-type { font-variant-numeric: tabular-nums; }
+  #ranking i { flex: 0 0 100%; height: 5px; background: linear-gradient(var(--leaf) 0 0) 0 / calc(var(--p) * 100%) no-repeat var(--sheet); }
+
+  #file { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .choose {
+    margin-top: auto;
+    padding: 0.8rem 1.3rem;
+    background: var(--ink);
+    color: #f1eef1;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .choose:hover { background: var(--leaf); }
+  input:disabled + .choose { opacity: 0.5; cursor: default; }
+  .hint { margin-top: 0.6rem; font-size: 0.9375rem; }
+
+  #examples { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: start; gap: 1rem; margin-top: 1rem; }
+  #examples button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 0.9375rem;
+    line-height: 1.3;
+    text-align: left;
+    cursor: pointer;
+  }
+  #examples img { display: block; width: 100%; height: auto; margin-bottom: 0.5rem; }
+  #examples button:disabled { cursor: default; }
+  #examples button:hover:enabled { text-decoration: underline; text-underline-offset: 0.2em; }
+  #examples [aria-pressed="true"] { font-weight: 700; }
+  #examples [aria-pressed="true"] img { outline: 4px solid var(--ink); }
+
+  .notes { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem); margin-top: 3rem; }
+  .notes p { max-width: 34rem; margin-top: 0.35rem; }
+
+  @media (max-width: 46rem) {
+    .bench, .notes { grid-template-columns: minmax(0, 1fr); }
+    #examples { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    #ranking { min-height: 0; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Leaf disease classifier</h1>
+  <p>Names the crop and the disease from one leaf photo. It knows 26 diseases across 14 crops.</p>
+
+  <div class="bench">
+    <figure>
+      <canvas id="photo" width="900" height="900" role="img" aria-label="The photo being classified"></canvas>
+      <figcaption>The model doesn't see the faded edges.</figcaption>
+    </figure>
+    <section class="result" aria-label="Result">
+      <div aria-live="polite">
+        <p id="crop"></p>
+        <p id="condition">Loading the model…</p>
+        <p id="detail">About 30 MB, the first time only.</p>
+        <p id="truth"></p>
+      </div>
+      <ol id="ranking" aria-label="Top five guesses"></ol>
+      <input id="file" type="file" accept="image/*" disabled>
+      <label class="choose" for="file">Choose a leaf photo</label>
+      <p class="hint">Or drop or paste one anywhere. It stays on your device.</p>
+    </section>
+  </div>
+
+  <h2>Try a photo it wasn't trained on</h2>
+  <div id="examples"></div>
+
+  <div class="notes">
+    <section>
+      <h2>How good is it?</h2>
+      <p>98.5% accurate on 10,709 photos kept out of training. The examples above include one it gets wrong.</p>
+    </section>
+    <section>
+      <h2>Where it falls short</h2>
+      <p>It learned from single leaves on plain backgrounds, so expect more mistakes on photos taken in a field. It always picks one of its 38 labels, even if the photo isn't a leaf. Don't use it to decide on treatment.</p>
+    </section>
+    <section>
+      <h2>How it works</h2>
+      <p>An EfficientNet-B0 trained in PyTorch, exported to ONNX and run here in your browser. <a href="https://github.com/Ganesh75-web/vision-ml" target="_blank" rel="noopener">Code and full results</a></p>
+    </section>
+    <section>
+      <h2>Photo credit</h2>
+      <p>Example photos are from <a href="https://huggingface.co/datasets/mohanty/PlantVillage" target="_blank" rel="noopener">PlantVillage</a> (Mohanty, Hughes and Salathé, 2016), shared under <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>.</p>
+    </section>
+  </div>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

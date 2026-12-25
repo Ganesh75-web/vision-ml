@@ -6,6 +6,9 @@
 EfficientNet-B0 transfer learning on PlantVillage (38 classes, 54,305 photos), exported to
 ONNX with a parity check and served through FastAPI `/predict` plus a Gradio demo.
 
+**[Try it in your browser](https://huggingface.co/spaces/wargunashes/leaf-disease-classifier)** ·
+[Model on Hugging Face](https://huggingface.co/wargunashes/plantvillage-effnet-b0)
+
 **Result: 98.5% accuracy on 10,709 held-out photos, split so that photos of one leaf stay
 together** (95% interval 98.3–98.8%, macro-F1 0.979). Target was 95%.
 
@@ -47,6 +50,7 @@ PlantVillage (38 cls)
   → train.fit (EfficientNet-B0: head 3 ep → whole network 2 ep)
   → export_onnx (parity <1e-4 vs torch)
   → serve /predict (ONNX runtime CPU) + /demo (Gradio mount)
+  → space/ (same ONNX file in the browser, ONNX Runtime Web)
 ```
 
 ## Skills demonstrated (mapped to JD-corpus demand)
@@ -79,6 +83,11 @@ python eval/run_eval.py --predictions outputs/colab-l4/predictions.json
 The three runs took 13 minutes of training on an L4 (about 1 compute unit for the session). The
 runner stops the GPU when it finishes or fails, and after 100 minutes regardless. Copy
 `official_split_full.onnx` to `models/plantvillage_effnet_b0.onnx` to serve it.
+
+## Live demo
+`space/` is the static Hugging Face Space and `hub/README.md` is the model card. The page redoes the
+Python resize and crop in JavaScript. On 46 test images (40 held-out photos, 6 resized) it gave the
+same top label as Python every time, with probabilities within 0.0003.
 
 See `DESIGN.md` and `recipes/vision-plantvillage.yaml`.
 
